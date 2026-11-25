@@ -660,6 +660,10 @@ class IntStrDigitLimitsTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             str(i)
 
+    # Nuitka: Windows process_time only advances at the 1/64 s clock tick,
+    # so these time measurements are not reliable, and the resolution
+    # self-check does not detect this.
+    @unittest.skipIf(sys.platform == "win32", "process_time is too coarse")
     def test_denial_of_service_prevented_int_to_str(self):
         """Regression test: ensure we fail before performing O(N**2) work."""
         maxdigits = sys.get_int_max_str_digits()
@@ -700,6 +704,10 @@ class IntStrDigitLimitsTests(unittest.TestCase):
         self.assertIn('conversion', str(err.exception))
         self.assertLess(sw_fail_extra_huge.seconds, sw_convert.seconds/2)
 
+    # Nuitka: Windows process_time only advances at the 1/64 s clock tick,
+    # so these time measurements are not reliable, and the resolution
+    # self-check does not detect this.
+    @unittest.skipIf(sys.platform == "win32", "process_time is too coarse")
     def test_denial_of_service_prevented_str_to_int(self):
         """Regression test: ensure we fail before performing O(N**2) work."""
         maxdigits = sys.get_int_max_str_digits()
