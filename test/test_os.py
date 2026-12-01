@@ -3650,6 +3650,12 @@ class TestSendfile(unittest.IsolatedAsyncioTestCase):
     requires_32b = unittest.skipUnless(sys.maxsize < 2**32,
             'test is only meaningful on 32-bit builds')
 
+    # Nuitka: asyncio debug mode warns about callbacks that exceed a wall clock
+    # time threshold, which is load dependent and differs from CPython.
+    def _setupAsyncioRunner(self):
+        super()._setupAsyncioRunner()
+        self._asyncioRunner.get_loop().set_debug(False)
+
     @classmethod
     def setUpClass(cls):
         create_file(os_helper.TESTFN, cls.DATA)
